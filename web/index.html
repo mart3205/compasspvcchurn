@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>COMPASS</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="header-icons">
+          <img class="logo" src="assets/company.png" alt="Company" />
+          <img class="toolLogo" src="assets/compass.png" alt="Compass" />
+        </div>
+
+        <div class="header-content">
+          <h1>COMPASS</h1>
+          <p class="subtitle">AI Churn Analysis</p>
+          <div class="badge">AI Ambassor Initative</div>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <label>Account number</label>
+          <input id="accountNumber" type="number" placeholder="e.g. 1859" />
+          <button id="analyzeBtn">Analyze</button>
+        </div>
+
+        <div id="status" class="status hidden"></div>
+
+        <div id="loader" class="loader hidden">
+          <div class="spinner"></div>
+          <div>
+            <div class="loaderTitle">Generating analysis…</div>
+            <div class="loaderHint">Querying database and calling LLM</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <section class="card">
+          <h2>Churn Analysis</h2>
+          <div class="tableWrap">
+            <div class="analysis-header">
+              <div class="analysis-header-cell">Analysis</div>
+            </div>
+            <div id="analysis" class="analysis empty">
+              <div class="analysis-content">
+                Enter an account number and click Analyze.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Account fields (latest)</h2>
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="fieldsTable">
+                <tr>
+                  <td colspan="2" class="muted">No data</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">AI Ambassador</footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
